@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================================
+   1. VARIABLES & THEMES
+   ========================================= */
+:root {
+    /* Light Mode (Original) */
+    --plum:   #5d2a42;
+    --cherry: #fb6376;
+    --peach:  #fcb1a6;
+    --cream:  #ffdccc;
+    --ivory:  #fff9ec;
+    
+    /* Default States (Light) */
+    --bg-gradient: linear-gradient(-45deg, var(--peach), var(--ivory), var(--cream), var(--peach));
+    --app-bg: rgba(255, 255, 255, 0.65);
+    --text-main: var(--plum);
+    --input-bg: var(--cream);
+    --btn-bg: var(--cherry);
+    --btn-text: var(--ivory);
+    --task-bg: var(--peach);
+    --task-text-inner: var(--cream);
+    --task-text-color: var(--plum);
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode (Industrial/Snow Palette) */
+body.dark-mode {
+    --text-main: #f8f9fa;      /* Bright Snow */
+    --app-bg: rgba(33, 37, 41, 0.85); /* Shadow Grey */
+    --input-bg: #495057;      /* Iron Grey */
+    --btn-bg: #e9ecef;        /* Platinum */
+    --btn-text: #212529;      /* Shadow Grey */
+    --task-bg: #343a40;       /* Gunmetal */
+    --task-text-inner: #495057; /* Iron Grey */
+    --task-text-color: #f8f9fa; /* Bright Snow */
+    --bg-gradient: linear-gradient(-45deg, #212529, #343a40, #495057, #212529);
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   2. GLOBAL STYLES & BACKGROUND
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    transition: background 0.5s ease;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   3. APP CONTAINER & THEME TOGGLE
+   ========================================= */
+.main-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.app-body {
+    width: 90%;
+    max-width: 600px;
+    padding: 2.5rem;
+    border-radius: 24px;
+    backdrop-filter: blur(14px);
+    background: var(--app-bg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 40px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle {
+    align-self: flex-end;
+    margin-bottom: -10px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--text-main);
+    transition: transform 0.3s ease, color 0.5s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.2);
+}
+
+/* =========================================
+   4. HEADER
+   ========================================= */
+.app-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-size: 2.2rem;
+    color: var(--text-main);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    transition: color 0.5s ease;
+}
+
+.app-heading i {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* =========================================
+   5. INPUT & ADD BUTTON
+   ========================================= */
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+#inp-field {
+    flex: 1;
+    padding: 1.1rem 1.4rem;
+    border: none;
+    border-radius: 16px;
+    background: var(--input-bg);
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+#inp-field::placeholder {
+    color: var(--text-main);
+    opacity: 0.5;
+}
+
+#inp-field:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 3px rgba(173, 181, 189, 0.3);
+}
+
+#add-btn {
+    padding: 1.1rem 2rem;
+    border: none;
+    border-radius: 16px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+#add-btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+#add-btn:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
+   6. TASK ITEMS
+   ========================================= */
+.list-remain {
+    width: 100%;
+    margin-top: 15px;
+    background: var(--task-bg);
+    padding: 14px 18px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.4s ease;
+}
+
+.list-remain:hover {
+    transform: translateX(8px);
+}
+
+.task-text {
+    font-size: 1rem;
+    flex: 1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: var(--task-text-inner);
+    color: var(--task-text-color);
+    transition: all 0.3s ease;
+}
+
+/* Task States */
+.completed {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+    transform: scale(0.98);
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+}
+
+/* Icons */
+.delete, .uncheck, .check {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.delete:hover {
+    color: var(--cherry);
+    transform: scale(1.2) rotate(10deg);
+}
+
+.uncheck:hover, .check:hover {
+    transform: scale(1.2);
+}
+
+/* =========================================
+   7. SPECIAL ANIMATIONS (POP & FALL)
+   ========================================= */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(15px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.list-remain.fall-out {
+    transform: translateX(100px) scale(0.9);
+    opacity: 0;
+    max-height: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   8. RESPONSIVE
+   ========================================= */
+@media (max-width: 480px) {
+    .app-heading { font-size: 1.8rem; }
+    .search-field { flex-direction: column; align-items: stretch; }
+    #add-btn { width: 100%; }
+}
+
